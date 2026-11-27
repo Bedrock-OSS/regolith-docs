@@ -45,6 +45,8 @@ For example, to install `name_ninja` using the full format:
 regolith install github.com/Bedrock-OSS/regolith-filters/name_ninja
 ```
 
+If the [GitHub CLI](https://cli.github.com/) (`gh`) is installed and logged in, Regolith installs versioned filters hosted on GitHub from ZIP files attached to their {ref}`GitHub releases<github-release-filters>` when such files exist. This can be faster than downloading the repository and lets filter authors publish compiled builds. Without the GitHub CLI, Regolith always uses Git.
+
 You can install multiple filters at once by passing multiple arguments:
 ```text
 regolith install name_ninja texture_list
@@ -100,7 +102,7 @@ When installing multiple filters in quick succession, Regolith avoids unnecessar
 
 In some situations, you might want to skip the cache wait time and force an update. The `install` command has two flags that can force a cache update:
 
-- `--force-filter-refresh`: Forces the update of the {ref}`filter cache<filter-cache>`, even if the filter repository was downloaded recently. For filters from npm registries, it makes npm check its cached packages with the registry.
+- `--force-filter-refresh`: Forces the update of the {ref}`filter cache<filter-cache>`, even if the filter repository was downloaded recently. For filters from npm registries, it makes npm check its cached packages with the registry. For filters from {ref}`GitHub releases<github-release-filters>`, it downloads the release file again instead of using the {ref}`cached one<gh-release-cache>`.
 - `--force-resolver-refresh`: Forces the update of the {ref}`resolver cache<resolver-cache>`, even if the resolver repository was downloaded recently. Note: This flag is not available for the `install-all` command because `install-all` doesn't use resolvers; it depends on the URLs provided directly in the {ref}`config.json<project-config-file>`.
 
 You can adjust the default cooldown times for downloading filters in your {ref}`user configuration<user-configuration>`.

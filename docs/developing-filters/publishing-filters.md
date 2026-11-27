@@ -38,6 +38,37 @@ regolith install my_filter==1.0.0
 
 A single repository can contain multiple filters, and each filter is versioned independently using its own prefixed tags. For more details on how users consume versioned filters, see {ref}`Filter Versioning<filter-versioning>`.
 
+(github-release-filters)=
+## Publishing Filters as GitHub Releases
+Filters hosted on GitHub can also be published as ZIP files attached to a [GitHub release](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases). This is useful when the filter needs files that are not stored in the repository, such as compiled executables, or when the repository is large and cloning it would be slow.
+
+When a user installs a versioned filter from GitHub and has the [GitHub CLI](https://cli.github.com/) (`gh`) installed and logged in, Regolith first looks for a release with the same name as the tag of the version (`<filter-name>-<semver>`). It downloads the first file from this list that is attached to the release:
+
+1. `<filter-name>-<semver>-<os>-<arch>.zip`
+2. `<filter-name>-<semver>-<os>.zip`
+3. `<filter-name>-<semver>.zip`
+
+`<os>` and `<arch>` use the names from Go (the `GOOS` and `GOARCH` values), for example `windows-amd64`, `linux-amd64`, `linux-arm64`, `darwin-amd64` or `darwin-arm64`. This lets you publish a separate build of the filter for every platform and one generic file for the rest.
+
+The ZIP file must contain the files of the filter directly in its root, with the `filter.json` file at the top level (not inside a folder).
+
+For example, to release version `1.0.0` of `my_filter` with a Windows build and a generic build for other systems:
+
+```bash
+git tag my_filter-1.0.0
+git push --tags
+gh release create my_filter-1.0.0 my_filter-1.0.0-windows-amd64.zip my_filter-1.0.0.zip
+```
+
+Regolith falls back to installing the filter from the Git repository, as described in the previous section, when:
+- the GitHub CLI is not installed or not logged in,
+- there is no release for the version, or it has no matching ZIP file,
+- the user installs a version that is not a `<filter-name>-<semver>` tag (for example `HEAD` or a commit SHA).
+
+Because of that, the folder of the filter in the repository should still contain a working version of the filter, or at least a `filter.json` file.
+
+Downloaded release files are stored in the {ref}`GitHub release cache<gh-release-cache>`.
+
 ## The regolith-filter Topic
 To help users discover your filters on GitHub, add the `regolith-filter` topic to your repository. This makes your filter searchable using this URL: [https://github.com/topics/regolith-filter](https://github.com/topics/regolith-filter).
 
