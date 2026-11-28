@@ -42,6 +42,10 @@ If you're writing an {ref}`online filter<online-filters>` you can use the `when`
 ]
 ````
 
+```{tip}
+If your online filter is hosted on GitHub, you can also distribute platform-specific compiled executables as ZIP archives attached to {ref}`GitHub releases<github-release-filters>` (using `<filter-name>-<semver>-<os>-<arch>.zip` naming) instead of committing compiled binaries to your Git repository.
+```
+
 If you're writing a {ref}`local filter<local-filters>` you can have to define a separate filter for each platform in `filterDefinitions` and then run them conditionally in the `filters` list of the {ref}`config.json<project-config-file>` file. Example:
 ```json
 "filterDefinitions": {

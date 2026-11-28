@@ -1,11 +1,11 @@
 (online-filters)=
 # Online Filters
 
-Online filters are filters that are hosted on online Git repositories, typically on GitHub (but not limited to). This is perfect for a filter that you want to make public, or potentially share internally in a team.
+Online filters are filters hosted online—most commonly in Git repositories (typically on GitHub, optionally distributed via {ref}`GitHub releases<github-release-filters>`), or published as packages to {ref}`npm registries<npm-filter-source>`. This is perfect for a filter that you want to make public, or potentially share internally in a team.
 
 You can install online filters using the {ref}`regolith install<installing-filters>` command.
 
-If you wnat to learn by example, you can check out the {ref}`Create Online Filter Tutorial<create-online-filter-tutorial>`. It gives you a quick step-by-step guide but doesn't go into the details of the filter development that you can find here.
+If you want to learn by example, you can check out the {ref}`Create Online Filter Tutorial<create-online-filter-tutorial>`. It gives you a quick step-by-step guide but doesn't go into the details of the filter development that you can find here.
 
 (online-filter-sources)=
 ## Filter Sources
@@ -29,6 +29,11 @@ The `version` property can be a semantic version, a commit SHA, `HEAD` or `lates
 
 Downloading filters from Git repositories requires {ref}`Git<git-dependency>`.
 
+#### GitHub Releases
+Filters hosted on GitHub can also be distributed as ZIP files attached to {ref}`GitHub releases<github-release-filters>`. They use the same `url` and semantic `version` definition in `config.json` as standard Git repository filters.
+
+When a user installs a versioned filter from GitHub and has the {ref}`GitHub CLI<gh-cli-dependency>` (`gh`) installed and logged in, Regolith downloads a matching ZIP archive from the release named `<filter-name>-<semver>` instead of cloning the repository. This is useful for distributing compiled executables or files not committed to Git, as well as speeding up downloads from large repositories. Unlike a Git repository, the ZIP archive places `filter.json` directly at its root. If the GitHub CLI is unavailable or no matching release archive exists, Regolith falls back to installing the filter from the Git repository. See {ref}`Publishing Filters as GitHub Releases<github-release-filters>` for naming conventions and details.
+
 (npm-filter-source)=
 ### npm Registries
 The `npm` property names a package published to an npm registry, including its scope if it has one:
@@ -45,17 +50,19 @@ The package holds a single filter, with its `filter.json` file in the root of th
 
 The `version` property is required. Besides an exact version and `latest`, it accepts any version that npm understands, like the `^1.0.0` range or a `next` dist-tag. See {ref}`Filter Versioning<npm-filter-versions>`.
 
-Regolith downloads the package with npm, version 7.18 or newer. If npm isn't on your PATH, set its location with the {ref}`npm_runner<npm-runner>` property of the user configuration. npm runs in the root of the project, so it uses the same registries and credentials as `npm install` would there, from your `.npmrc` files. For example, to download the `@my-scope` packages from a private registry:
+Regolith downloads the package with {ref}`npm<npm-dependency>`, version 7.18 or newer. If npm isn't on your PATH, set its location with the {ref}`npm_runner<npm-runner>` property of the user configuration. npm runs in the root of the project, so it uses the same registries and credentials as `npm install` would there, from your `.npmrc` files. For example, to download the `@my-scope` packages from a private registry:
 ```ini
 @my-scope:registry=https://npm.example.com/
 //npm.example.com/:_authToken=${NPM_TOKEN}
 ```
 
+See {ref}`Publishing Filters to npm Registries<publishing-npm-filters>` for how to package and publish a filter to npm.
+
 (online-filter-structure)=
 ## Structure of an Online Filter Project
-To create an online filter, the repository must follow a specific structure. Each filter must have its own folder at the root of the repository. The folder name becomes the filter's name.
+To create an online filter hosted in a Git repository, the repository must follow a specific structure. Each filter must have its own folder at the root of the repository. The folder name becomes the filter's name.
 
-Every filter project should have the following structure:
+Every Git-hosted filter project should have the following structure:
 ```text
 📂 <root>
   📂 <filter-name>
@@ -74,6 +81,10 @@ Every filter project should have the following structure:
 - `filter.json`: Mandatory filter configuration file (explained below).
 - `<filter-script>`: Script or executable for the filter. It must be referenced correctly in the `filter.json` file.
 - `<other-filter-files>` and `<other-project-files>`: You can have any other files you need anywhere in your project.
+
+```{note}
+When distributing a filter as a {ref}`GitHub release ZIP archive<github-release-filters>` or as an {ref}`npm package<npm-filter-source>`, the contents of the `<filter-name>` folder (`filter.json`, `<filter-script>`, `data`, etc.) are placed directly at the root of the archive or package instead of inside a `<filter-name>` subfolder.
+```
 
 (filter-json)=
 ### filter.json

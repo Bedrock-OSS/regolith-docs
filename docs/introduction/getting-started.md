@@ -7,7 +7,7 @@ Regolith is a command-line application. It assumes you have some familiarity wit
 
 This tutorial will guide you through the basic usage of Regolith. It assumes that you've already installed Regolith. If not, please refer to the {ref}`installation<installation>` page.
 
-By the end of this tutorial, you'll learn how to add and run a filter from the internet in your project. Installing filters requires Git, and the example filter runs in Python. If you want to follow along, ensure you have these dependencies installed. For Git installation instructions, see the {ref}`Additional Dependencies<additional-dependencies>` section. For Python installation instructions, refer to the {ref}`Python Filters<python-filters>` section.
+By the end of this tutorial, you'll learn how to add and run a filter from the internet in your project. Installing most online filters (including the example filter in this tutorial) requires Git, and the example filter runs in Python. If you want to follow along, ensure you have these dependencies installed. For Git installation instructions, see the {ref}`Additional Dependencies<additional-dependencies>` section. For Python installation instructions, refer to the {ref}`Python Filters<python-filters>` section.
 
 ## Creating a New Project
 

@@ -18,7 +18,7 @@ For instance, if a filter depends on Python, you can find the installation instr
 The `install` command requires `git` for filters hosted in Git repositories. You can read more about Git {ref}`here<git-dependency>`.
 ```
 
-Regolith provides a powerful `install` command that downloads filters from Git repositories and installs any necessary libraries. The general format is:
+Regolith provides a powerful `install` command that downloads online filters from Git repositories, {ref}`GitHub releases<github-release-filters>`, or {ref}`npm registries<npm-filter-source>`, and installs any necessary libraries. The general format is:
 ```text
 regolith install <filter_identifier>
 ```
@@ -45,7 +45,7 @@ For example, to install `name_ninja` using the full format:
 regolith install github.com/Bedrock-OSS/regolith-filters/name_ninja
 ```
 
-If the [GitHub CLI](https://cli.github.com/) (`gh`) is installed and logged in, Regolith installs versioned filters hosted on GitHub from ZIP files attached to their {ref}`GitHub releases<github-release-filters>` when such files exist. This can be faster than downloading the repository and lets filter authors publish compiled builds. Without the GitHub CLI, Regolith always uses Git.
+If the {ref}`GitHub CLI<gh-cli-dependency>` (`gh`) is installed and logged in, Regolith installs versioned filters hosted on GitHub from ZIP files attached to their {ref}`GitHub releases<github-release-filters>` when such files exist. This can be faster than downloading the repository and lets filter authors publish compiled builds. Without the GitHub CLI, Regolith always uses Git.
 
 You can install multiple filters at once by passing multiple arguments:
 ```text
@@ -54,7 +54,7 @@ regolith install name_ninja texture_list
 
 (install-from-npm)=
 ### Installing From npm Registries
-To install a filter published to an npm registry, add the `npm:` prefix to the name of the package:
+Installing filters from npm registries requires {ref}`npm<npm-dependency>` (version 7.18 or newer) instead of Git. To install a filter published to an npm registry, add the `npm:` prefix to the name of the package:
 ```text
 regolith install npm:@my-scope/my-regolith-filter
 ```
@@ -65,7 +65,7 @@ regolith install npm:@my-scope/my-regolith-filter==1.2.0
 regolith install npm:@my-scope/my-regolith-filter@1.2.0
 ```
 
-Without a version, Regolith pins the version that the `latest` dist-tag points to. You can learn how to publish such filters and how to configure private registries in {ref}`Filter Sources<npm-filter-source>`.
+Without a version, Regolith pins the version that the `latest` dist-tag points to. You can learn how to configure private registries in {ref}`Filter Sources<npm-filter-source>` and how to publish npm filters in {ref}`Publishing Filters to npm Registries<publishing-npm-filters>`.
 
 The `install` command also supports installing specific versions of filters. For more details, refer to the {ref}`Filter Versioning<filter-versioning>` page. By default, Regolith installs the latest release of each filter.
 

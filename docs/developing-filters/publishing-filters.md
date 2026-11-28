@@ -1,6 +1,6 @@
 (publishing-filters)=
 # Publishing Filters
-Creating an {ref}`online filter<online-filters>` and uploading it to a public repository on any Git hosting service instantly makes it available for installation using the {ref}`regolith install<install-command>` command, provided users know the repository URL.
+Creating an {ref}`online filter<online-filters>` and uploading it to a public repository on any Git hosting service instantly makes it available for installation using the {ref}`regolith install<install-command>` command, provided users know the repository URL. You can also distribute GitHub-hosted filters as {ref}`GitHub releases<github-release-filters>`, or publish filters as packages to {ref}`npm registries<publishing-npm-filters>`.
 
 ## Adding Filters to the Default Resolver
 To make your filter easily discoverable by Regolith users, you can add it to the {ref}`default filter resolver<default-filter-resolver>`.
@@ -42,7 +42,7 @@ A single repository can contain multiple filters, and each filter is versioned i
 ## Publishing Filters as GitHub Releases
 Filters hosted on GitHub can also be published as ZIP files attached to a [GitHub release](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases). This is useful when the filter needs files that are not stored in the repository, such as compiled executables, or when the repository is large and cloning it would be slow.
 
-When a user installs a versioned filter from GitHub and has the [GitHub CLI](https://cli.github.com/) (`gh`) installed and logged in, Regolith first looks for a release with the same name as the tag of the version (`<filter-name>-<semver>`). It downloads the first file from this list that is attached to the release:
+When a user installs a versioned filter from GitHub and has the {ref}`GitHub CLI<gh-cli-dependency>` (`gh`) installed and logged in, Regolith first looks for a release with the same name as the tag of the version (`<filter-name>-<semver>`). It downloads the first file from this list that is attached to the release:
 
 1. `<filter-name>-<semver>-<os>-<arch>.zip`
 2. `<filter-name>-<semver>-<os>.zip`
@@ -68,6 +68,24 @@ Regolith falls back to installing the filter from the Git repository, as describ
 Because of that, the folder of the filter in the repository should still contain a working version of the filter, or at least a `filter.json` file.
 
 Downloaded release files are stored in the {ref}`GitHub release cache<gh-release-cache>`.
+
+(publishing-npm-filters)=
+## Publishing Filters to npm Registries
+Online filters can also be published as packages to the public npm registry or a private npm registry. Unlike a Git repository (which can contain multiple filters in separate subfolders), an npm package holds a single filter with its `filter.json` file at the root of the package:
+
+```text
+📂 <package-root>
+  📂 data
+  📂 test
+  📄 filter.json
+  📄 package.json
+  📄 <filter-script>
+  📄 <other-filter-files>
+```
+
+Make sure `filter.json` and all files your filter needs at runtime are included in the published package (for example, by listing them in the `files` field of `package.json`). Once published with `npm publish`, users can install the filter with `regolith install npm:<package-name>` (see {ref}`Installing From npm Registries<install-from-npm>`), using {ref}`npm<npm-dependency>` rather than Git.
+
+See {ref}`npm Registries<npm-filter-source>` for how npm filters are represented in `config.json` and how users configure private registries with `.npmrc`.
 
 ## The regolith-filter Topic
 To help users discover your filters on GitHub, add the `regolith-filter` topic to your repository. This makes your filter searchable using this URL: [https://github.com/topics/regolith-filter](https://github.com/topics/regolith-filter).
