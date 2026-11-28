@@ -15,7 +15,7 @@ For instance, if a filter depends on Python, you can find the installation instr
 (install-command)=
 ## Install Command
 ```{warning}
-The `install` command requires `git` for filters hosted in Git repositories. You can read more about Git {ref}`here<git-dependency>`.
+The `install` command requires {ref}`Git<git-dependency>` for filters hosted in Git repositories (and for filter resolvers), or {ref}`npm<npm-dependency>` for filters hosted in npm registries. See {ref}`Additional Dependencies<additional-dependencies>` for details.
 ```
 
 Regolith provides a powerful `install` command that downloads online filters from Git repositories, {ref}`GitHub releases<github-release-filters>`, or {ref}`npm registries<npm-filter-source>`, and installs any necessary libraries. The general format is:
@@ -45,12 +45,14 @@ For example, to install `name_ninja` using the full format:
 regolith install github.com/Bedrock-OSS/regolith-filters/name_ninja
 ```
 
-If the {ref}`GitHub CLI<gh-cli-dependency>` (`gh`) is installed and logged in, Regolith installs versioned filters hosted on GitHub from ZIP files attached to their {ref}`GitHub releases<github-release-filters>` when such files exist. This can be faster than downloading the repository and lets filter authors publish compiled builds. Without the GitHub CLI, Regolith always uses Git.
+If you have the {ref}`GitHub CLI<gh-cli-dependency>` (`gh`), Regolith installs versioned filters hosted on GitHub from ZIP files attached to their {ref}`GitHub releases<github-release-filters>` when such files exist. This can be faster than downloading the repository and lets filter authors publish compiled builds. Without the GitHub CLI, Regolith always uses Git.
 
 You can install multiple filters at once by passing multiple arguments:
 ```text
 regolith install name_ninja texture_list
 ```
+
+The `install` command also supports installing specific versions of filters. For more details, refer to the {ref}`Filter Versioning<filter-versioning>` page. By default, Regolith installs the latest release of each filter.
 
 (install-from-npm)=
 ### Installing From npm Registries
@@ -66,8 +68,6 @@ regolith install npm:@my-scope/my-regolith-filter@1.2.0
 ```
 
 Without a version, Regolith pins the version that the `latest` dist-tag points to. You can learn how to configure private registries in {ref}`Filter Sources<npm-filter-source>` and how to publish npm filters in {ref}`Publishing Filters to npm Registries<publishing-npm-filters>`.
-
-The `install` command also supports installing specific versions of filters. For more details, refer to the {ref}`Filter Versioning<filter-versioning>` page. By default, Regolith installs the latest release of each filter.
 
 ## Adding Filter to Profile
 Once the filter is installed, it will appear in the `filterDefinitions` section of `config.json`. You can now add it to a profile, like this:
@@ -103,7 +103,7 @@ When installing multiple filters in quick succession, Regolith avoids unnecessar
 In some situations, you might want to skip the cache wait time and force an update. The `install` command has two flags that can force a cache update:
 
 - `--force-filter-refresh`: Forces the update of the {ref}`filter cache<filter-cache>`, even if the filter repository was downloaded recently. For filters from npm registries, it makes npm check its cached packages with the registry. For filters from {ref}`GitHub releases<github-release-filters>`, it downloads the release file again instead of using the {ref}`cached one<gh-release-cache>`.
-- `--force-resolver-refresh`: Forces the update of the {ref}`resolver cache<resolver-cache>`, even if the resolver repository was downloaded recently. Note: This flag is not available for the `install-all` command because `install-all` doesn't use resolvers; it depends on the URLs provided directly in the {ref}`config.json<project-config-file>`.
+- `--force-resolver-refresh`: Forces the update of the {ref}`resolver cache<resolver-cache>`, even if the resolver repository was downloaded recently. Note: This flag is not available for the `install-all` command because `install-all` doesn't use resolvers; it depends on the filter sources provided directly in the {ref}`config.json<project-config-file>`.
 
 You can adjust the default cooldown times for downloading filters in your {ref}`user configuration<user-configuration>`.
 

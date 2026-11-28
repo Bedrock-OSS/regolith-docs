@@ -32,7 +32,7 @@ The paths inside `%localappdata%/regolith/project-cache` are based on the MD5 ha
 
 (filter-cache)=
 ## Filter Cache
-The filter cache stores repositories of previously installed filters. By keeping these repositories locally, Regolith can install filters more quickly, as it doesn't need to download the entire repository every time.
+The filter cache stores Git repositories of previously installed filters. By keeping these repositories locally, Regolith can install filters more quickly, as it doesn't need to download the entire repository every time.
 
 The filter cache is located in `%localappdata%/regolith/filter-cache`, and the paths inside the folder are based on the MD5 hash of the repository's URL.
 
@@ -42,6 +42,10 @@ regolith clean --filter-cache
 ```
 
 This is helpful if you encounter issues with installing a filter, such as when the repository maintainer force-pushes a new version of the filter, causing a desynchronization between the local cache and the remote repository. This command also cleans the {ref}`GitHub release cache<gh-release-cache>`.
+
+```{note}
+Filters installed from {ref}`npm registries<npm-filter-source>` use npm's own cache rather than Regolith's filter cache. Passing `--force-filter-refresh` to `regolith install` instructs npm to re-check its cached packages against the registry.
+```
 
 (gh-release-cache)=
 ## GitHub Release Cache

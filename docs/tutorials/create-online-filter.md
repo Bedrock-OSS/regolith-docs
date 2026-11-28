@@ -61,7 +61,7 @@ After pushing your filter to GitHub, you can now install it in any Regolith proj
 
 To test the filter, create a new Regolith project and run the following command to install your filter:
 ```text
-regolith install github.com/YourUsername/example-regolith --profile default
+regolith install github.com/YourUsername/example-regolith-filters/hello_online_filter --profile default
 ```
 
 This will download your filter and add it to the default profile of the project.

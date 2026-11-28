@@ -4,7 +4,7 @@
 This page explains filter resolvers from the perspective of a filter developer. For a basic understanding of what filter resolvers are and how to use them, refer to the {ref}`Filter Resolvers<filter-resolvers>` section.
 ```
 
-Filter resolvers in Regolith, like filters, are stored in Git repositories. A filter resolver is a JSON file that lists filter names and their corresponding URLs.
+Filter resolvers in Regolith, like Git-hosted filters, are stored in Git repositories. A filter resolver is a JSON file that lists filter names and their corresponding URLs.
 
 ## Structure of a Resolver File
 ```json
@@ -43,7 +43,7 @@ regolith install github.com/Bedrock-OSS/regolith-filters/filter_tester
 ## Adding Custom Resolvers to User Configuration
 To use a custom resolver, add its URL to your user configuration using the {ref}`regolith config<regolith-config-command>` command.
 
-For example, to add a resolver from the `github.com/Bedrock-OSS/example` respotiory, that is defined in the `resolver.json` file, you would run:
+For example, to add a resolver from the `github.com/Bedrock-OSS/example` repository, that is defined in the `resolver.json` file, you would run:
 ```text
 regolith config resolvers --append github.com/Bedrock-OSS/example/resolver.json
 ```

@@ -5,7 +5,7 @@ Regolith can function as a stand-alone tool for generating Minecraft packs with 
 
 (git-dependency)=
 ## Git
-Git is the most widely used version control system in the world and is the most common, highly recommended dependency for Regolith. Most online filters—as well as {ref}`filter resolvers<filter-resolvers>`—are hosted in Git repositories (such as GitHub), and Regolith relies on Git to download them for your projects.
+Git is the most widely used version control system in the world and is the most common, highly recommended dependency for Regolith. Most online filters, as well as {ref}`filter resolvers<filter-resolvers>`, are hosted in Git repositories (such as GitHub), and Regolith relies on Git to download them for your projects.
 
 While Git is strongly recommended for the vast majority of workflows, it is not strictly required for every online filter: some filters can be installed from {ref}`npm registries<npm-filter-source>` using npm, and versioned filters on GitHub can be downloaded from {ref}`GitHub releases<github-release-filters>` if you use the GitHub CLI.
 
@@ -16,7 +16,7 @@ You can download Git from its official website:
 ## GitHub CLI
 The [GitHub CLI](https://cli.github.com/) (`gh`) is an optional dependency that allows Regolith to download versioned filters hosted on GitHub from ZIP files attached to their {ref}`GitHub releases<github-release-filters>`.
 
-When `gh` is installed and logged in (for example, via `gh auth login`), Regolith checks for a matching release archive before cloning the repository with Git. This can make installing filters from large repositories faster and enables installing filters that distribute precompiled builds through GitHub releases. If the GitHub CLI is not installed or not logged in, Regolith falls back to downloading filters with Git.
+When you have the GitHub CLI set up (authenticated with `gh auth login`), Regolith checks for a matching release archive before cloning the repository with Git. This can make installing filters from large repositories faster and enables installing filters that distribute precompiled builds through GitHub releases. Without it, Regolith falls back to downloading filters with Git.
 
 You can download the GitHub CLI from its official website:
 [https://cli.github.com/](https://cli.github.com/)
@@ -32,6 +32,7 @@ If `npm` is not on your system PATH, you can configure its location using the {r
 Regolith supports filters written in various programming languages. To use these filters, you need to install the appropriate runtime environment. Installation instructions for each runtime can be found on the pages dedicated to specific filter types:
 - {ref}`Python<python-filters>`
 - {ref}`NodeJS<node-filters>`
+- {ref}`Bun<bun-filters>`
 - {ref}`Deno<deno-filters>`
 - {ref}`Java<java-filters>`
 - {ref}`Nim<nim-filters>`
