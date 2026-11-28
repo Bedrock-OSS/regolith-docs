@@ -79,13 +79,17 @@ An optional array of additional paths that Regolith monitors for changes when us
 
 (filter-definitions)=
 #### filterDefinitions
-The `filterDefinitions` field lists all filters used in the project. Whenever you run the `regolith install` command, Regolith updates this field by adding new filters along with their versions and URLs.Typically, this field is managed by Regolith, and manual editing is not required unless you need to create a {ref}`local filter<local-filters>`.Here's an example of the `filterDefinitions` syntax:
+The `filterDefinitions` field lists all filters used in the project. Whenever you run the `regolith install` command, Regolith updates this field by adding new filters along with their versions and sources (such as a Git repository `url` or an `npm` package name). Typically, this field is managed by Regolith, and manual editing is not required unless you need to create a {ref}`local filter<local-filters>`. Here's an example of the `filterDefinitions` syntax:
 ```json
 "filterDefinitions": {
     "name_ninja": {
         "url": "github.com/Bedrock-OSS/regolith-filters",
         "version": "1.2.4",
         "venvSlot": 0
+    },
+    "my-regolith-filter": {
+        "npm": "@my-scope/my-regolith-filter",
+        "version": "1.0.0"
     },
     "local_filter": {
         "runWith": "python",
@@ -95,9 +99,11 @@ The `filterDefinitions` field lists all filters used in the project. Whenever yo
 ```
 In this example:
 
-- `name_ninja` is a filter downloaded from the internet with a {ref}`pinned version<filter-versioning>` of 1.2.4.
-
+- `name_ninja` is a filter downloaded from a Git repository with a {ref}`pinned version<filter-versioning>` of 1.2.4.
+- `my-regolith-filter` is a filter downloaded from an {ref}`npm registry<npm-filter-source>` (requires {ref}`formatVersion<format-versions>` `1.9.0` or newer).
 - `local_filter` is a Python-based filter stored locally within the project.
+
+For more details on online filter sources, see {ref}`Filter Sources<online-filter-sources>`.
 
 ```{note}
 The `venvSlot` property used in the example only makes sense in the context of Python filters and is rarely required. When specified in a remote filter definition, it is copied into the filter definitions found in the {ref}`filter.json<online-filter-definition>` file. For more details, see the {ref}`venv handling<venv-handling>` section of the Python filters page.

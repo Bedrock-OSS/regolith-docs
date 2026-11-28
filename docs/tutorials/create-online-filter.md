@@ -4,6 +4,10 @@ This tutorial will guide you through creating an online Regolith filter using Py
 
 For more details on online filters, you can also refer to the {ref}`Online Filters<online-filters>` section.
 
+```{note}
+This tutorial covers the most common way to publish an online filter: hosting it in a Git repository on GitHub. Online filters can also be distributed as prepackaged ZIP archives attached to {ref}`GitHub releases<github-release-filters>`, or published as packages to {ref}`npm registries<npm-filter-source>`.
+```
+
 ## Requirements
 Before starting, ensure you have the following tools:
 - {ref}`Python<installing-python>`.
@@ -57,7 +61,7 @@ After pushing your filter to GitHub, you can now install it in any Regolith proj
 
 To test the filter, create a new Regolith project and run the following command to install your filter:
 ```text
-regolith install github.com/YourUsername/example-regolith --profile default
+regolith install github.com/YourUsername/example-regolith-filters/hello_online_filter --profile default
 ```
 
 This will download your filter and add it to the default profile of the project.
@@ -70,3 +74,10 @@ regolith run
 Regolith should now create two new files, one in the resource pack and one in the behavior pack, containing the greeting messages.
 
 This completes the tutorial. You've successfully created and tested an online Regolith filter!
+
+## Next Steps and Other Distribution Options
+Once your filter works, consider how you want to version and distribute it:
+
+- **Versioning and GitHub Releases**: You can publish semantic versions of your filter using Git tags as described in {ref}`Versioning Your Filter<versioning-your-filter>`. If your filter includes compiled executables, build artifacts that aren't committed to Git, or lives in a large repository, you can also attach prepackaged ZIP archives to {ref}`GitHub releases<github-release-filters>` so users with the {ref}`GitHub CLI<gh-cli-dependency>` can download them directly.
+- **Publishing to npm Registries**: Instead of hosting a filter in a Git repository, you can publish a single filter as an npm package to a public or private {ref}`npm registry<npm-filter-source>` (with `filter.json` placed at the root of the package). Users can then install it with `regolith install npm:<package-name>` without needing Git. See {ref}`Publishing Filters to npm Registries<publishing-npm-filters>` for details.
+- **Making Your Filter Discoverable**: To let users install your Git-hosted filter by its short name, see {ref}`Publishing Filters<publishing-filters>` to learn about adding your repository to the default resolver and using the `regolith-filter` GitHub topic.

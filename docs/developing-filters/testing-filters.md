@@ -11,8 +11,6 @@ regolith init
 
 **2.** Set the {ref}`export target<export-targets>` to `local`. This prevents Regolith from exporting files to the default `com.mojang` folder.
 
-Here's the refined and formatted version of the "Testing Filters" section:
-
 **3.** Add the `build` folder to your `.gitignore` file to keep unnecessary build artifacts out of your repository.
 
 **4.** Install the [Filter Tester](https://github.com/Bedrock-OSS/regolith-filters/tree/master/filter_tester)  filter using:
