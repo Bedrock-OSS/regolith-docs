@@ -5,6 +5,7 @@ Regolith stores various caches and the user configuration file in a folder withi
 Regolith uses the following caches:
 - project-cache
 - filter-cache
+- gh-release-cache
 - resolver-cache
 
 (project-cache)=
@@ -40,7 +41,15 @@ To clean the filter cache, run:
 regolith clean --filter-cache
 ```
 
-This is helpful if you encounter issues with installing a filter, such as when the repository maintainer force-pushes a new version of the filter, causing a desynchronization between the local cache and the remote repository.
+This is helpful if you encounter issues with installing a filter, such as when the repository maintainer force-pushes a new version of the filter, causing a desynchronization between the local cache and the remote repository. This command also cleans the {ref}`GitHub release cache<gh-release-cache>`.
+
+(gh-release-cache)=
+## GitHub Release Cache
+The GitHub release cache stores ZIP files of filters downloaded from {ref}`GitHub releases<github-release-filters>`. Installing the same version of a filter again uses the cached file instead of downloading it.
+
+The GitHub release cache is located in `%localappdata%/regolith/gh-release-cache`, in subfolders named after the GitHub repositories (`<user>/<repository>`).
+
+The cached files are cleaned together with the filter cache (`regolith clean --filter-cache`). Using the `--force-filter-refresh` flag of the `install` command downloads the release file again.
 
 (resolver-cache)=
 ## Resolver Cache
